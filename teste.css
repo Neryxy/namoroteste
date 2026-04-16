@@ -1,0 +1,287 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* -------------------------- */
+/* Corpo e fundo do site       */
+/* -------------------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f73232, #ff2763, #ff47b8);
+    color: white;
+}
+
+/* -------------------------- */
+/* Tela inicial com coração   */
+/* -------------------------- */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.coracao {
+    font-size: 60px;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.coracao.abrir {
+    transform: scale(20);
+}
+
+/* -------------------------- */
+/* Conteúdo principal         */
+/* -------------------------- */
+#conteudo {
+    width: 100%;
+    opacity: 0;
+    transition: opacity 1s ease;
+    padding: 20px;
+    text-align: center;
+    display: none;
+}
+
+#conteudo.mostrar {
+    opacity: 1;
+    display: block;
+}
+
+/* -------------------------- */
+/* Contador de dias romântico  */
+/* -------------------------- */
+#contador {
+    background: linear-gradient(135deg, #ff9bb3, #ff4d6d);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px 40px;
+    margin: 30px auto;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 400px;
+    cursor: default;
+}
+
+#contador:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 77, 109, 0.6);
+}
+
+/* -------------------------- */
+/* Texto fofo e legível       */
+/* -------------------------- */
+.textinho {
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.textinho h1 {
+    color: #ffe6ed;
+    font-size: 18px;
+    line-height: 1.6;
+    background: rgba(255, 77, 109, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.textinho h1:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+}
+
+/* -------------------------- */
+/* Cards de momentos          */
+/* -------------------------- */
+#momentos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px auto;
+}
+
+.cards {
+    background: white;
+    color: #333;
+    width: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.cards:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.cards img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.cards h3 {
+    margin: 10px;
+    font-weight: bold;
+}
+
+/* -------------------------- */
+/* Carrossel de imagens       */
+/* -------------------------- */
+.carrossel {
+    width: 500px;
+    height: 700px;
+    position: relative;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carrossel img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    border-radius: 20px;
+}
+
+.carrossel img.ativo {
+    opacity: 1;
+}
+
+/* -------------------------- */
+/* Corações flutuantes        */
+/* -------------------------- */
+#coracoes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 5;
+}
+
+#coracoes span {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.8;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%   { transform: translateX(0) translateY(100%) scale(0.8); opacity: 0.5; }
+    25%  { transform: translateX(20px) translateY(75%) scale(0.9); }
+    50%  { transform: translateX(-20px) translateY(50%) scale(1); opacity: 1; }
+    75%  { transform: translateX(10px) translateY(25%) scale(0.9); }
+    100% { transform: translateX(0) translateY(-20%) scale(1); opacity: 0; }
+}
+
+/* posições diferentes para cada coração */
+#coracoes span:nth-child(1) { left: 10%; animation-duration: 4s; font-size: 20px; }
+#coracoes span:nth-child(2) { left: 30%; animation-duration: 6s; font-size: 25px; }
+#coracoes span:nth-child(3) { left: 50%; animation-duration: 5s; font-size: 22px; }
+#coracoes span:nth-child(4) { left: 70%; animation-duration: 7s; font-size: 24px; }
+#coracoes span:nth-child(5) { left: 90%; animation-duration: 5.5s; font-size: 21px; }
+
+/* -------------------------- */
+/* Botão “Clique em Mim”      */
+/* -------------------------- */
+#mostrar {
+    display: block;
+    margin: 30px auto;
+    background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#mostrar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+}
+
+/* -------------------------- */
+/* Formulário de perguntas    */
+/* -------------------------- */
+form {
+    text-align: center;
+    color: white;
+}
+
+#cxmensagem {
+    width: 50%;
+    height: 100px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+}
+
+#limite {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+#nao {
+    position: absolute;
+    transition: 0.2s;
+    padding: 10px 20px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* -------------------------- */
+/* RESPONSIVIDADE             */
+/* -------------------------- */
+@media (max-width: 900px) {
+    #contador { font-size: 20px; padding: 15px 30px; max-width: 90%; }
+    .carrossel { width: 400px; height: 600px; }
+    .textinho h1 { font-size: 16px; padding: 15px; }
+    #cxmensagem { width: 70%; height: 90px; }
+    #mostrar { padding: 12px 25px; font-size: 16px; }
+    #nao { padding: 8px 16px; font-size: 16px; }
+    .cards { width: 45%; }
+}
+
+@media (max-width: 600px) {
+    #contador { font-size: 18px; padding: 10px 20px; max-width: 95%; }
+    .carrossel { width: 100%; max-width: 300px; height: 450px; }
+    .textinho h1 { font-size: 14px; padding: 10px; }
+    #cxmensagem { width: 90%; height: 80px; }
+    #mostrar { width: 80%; padding: 10px 0; font-size: 16px; }
+    #nao { padding: 6px 12px; font-size: 14px; }
+    .cards { width: 90%; }
+}
